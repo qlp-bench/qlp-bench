@@ -1,0 +1,24 @@
+name = "my-mathlib-project"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["ProofBench"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false # statement files carry no module docstring, by design
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "Matroid"
+git = "https://github.com/utkuokur/Matroid.git"
+rev = "e878b313584d9bd907010e6d183f6922795e3a41"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.1"
+
+[[lean_lib]]
+name = "ProofBench"
