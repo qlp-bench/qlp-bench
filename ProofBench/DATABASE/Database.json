@@ -1,1 +1,67 @@
-[]
+[
+ {
+  "id": "001",
+  "name": "Correctness of the Deutsch–Jozsa Algorithm",
+  "difficulty": "Calibration (short)",
+  "msc": "81P68 Quantum computation",
+  "informal_statement": [
+   "\\section*{Challenge 1: Correctness of the Deutsch--Jozsa Algorithm}\n\\refstepcounter{section}\n\n\\begin{definition}[Qubits, Hadamard transform, phase oracle]\nThe computational basis states of $n$ qubits are the bit strings $x \\in \\{0,1\\}^n$, and a state is a vector $\\psi : \\{0,1\\}^n \\rightarrow \\mathbb{C}$; $\\ket{x}$ is the basis vector at $x$. For bit strings $x, y$ let $x \\cdot y$ be the number of positions in which both are $1$. The \\emph{Hadamard transform} $H^{\\otimes n}$ is the matrix with entries $(-1)^{x \\cdot y}/\\sqrt{2}^{\\,n}$, and the \\emph{phase oracle} of a Boolean function $f$ is the diagonal matrix $O_f$ with entries $(-1)^{f(x)}$.\n\\end{definition}\n\n\\begin{theorem}[Deutsch and Jozsa \\cite{deutsch1992}]\nLet $f : \\{0,1\\}^n \\rightarrow \\{0,1\\}$ and $\\psi = H^{\\otimes n} O_f H^{\\otimes n} \\ket{0\\cdots0}$. If $f$ is constant, then $|\\psi(0\\cdots0)| = 1$; if $f$ is balanced, that is, $f(x) = 1$ for exactly half of all $x$, then $\\psi(0\\cdots0) = 0$.\n\\end{theorem}\n\nThe Deutsch--Jozsa circuit is one of the benchmark programs of the QED-C application-oriented benchmarks \\cite{lubinski2021}, which run it on quantum hardware; here its correctness is to be proved for every $n$.\n\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n\\begin{thebibliography}{9}\n\\bibitem{deutsch1992} David Deutsch and Richard Jozsa. \\emph{Rapid solution of problems by quantum computation}. Proceedings of the Royal Society of London A \\textbf{439}, 553--558. (1992). \\texttt{doi:10.1098/rspa.1992.0167}.\n\\bibitem{lubinski2021} Thomas Lubinski et al. \\emph{Application-Oriented Performance Benchmarks for Quantum Computing}. Preprint, \\texttt{arXiv:2110.03137}. (2021). Benchmark programs of the Quantum Economic Development Consortium (QED-C), \\texttt{github.com/SRI-International/QC-App-Oriented-Benchmarks}.\n\\end{thebibliography}"
+  ],
+  "informal_statement_summary": "Deutsch–Jozsa algorithm (1992), as in the QED-C application-oriented benchmarks. The computational basis states of n qubits are the bit strings of length n; the Hadamard transform H^n has entries (-1)^(x·y)/sqrt(2)^n, where x·y counts the positions in which both strings are 1, and the phase oracle of a Boolean function f is diagonal with entries (-1)^f(x). Let psi = H^n O_f H^n |0…0>. If f is constant, the amplitude psi(0…0) has absolute value 1, so 0…0 is measured with certainty; if f is balanced (true on exactly half of the inputs), the amplitude is 0.",
+  "formal_statement": [
+   "theorem P001 {n : ℕ} (f : BitString n → Bool) : ((∀ x y, f x = f y) → ‖(hadamard n * phaseOracle f * hadamard n).mulVec (ket (zeros n)) (zeros n)‖ = 1) ∧ (2 * (Finset.univ.filter fun x => f x = true).card = 2 ^ n → (hadamard n * phaseOracle f * hadamard n).mulVec (ket (zeros n)) (zeros n) = 0)"
+  ]
+ },
+ {
+  "id": "002",
+  "name": "Correctness of the Bernstein–Vazirani Algorithm",
+  "difficulty": "Calibration (short)",
+  "msc": "81P68 Quantum computation",
+  "informal_statement": [
+   "\\section*{Challenge 2: Correctness of the Bernstein--Vazirani Algorithm}\n\\refstepcounter{section}\n\n\\begin{definition}[Qubits, Hadamard transform, phase oracle]\nThe computational basis states of $n$ qubits are the bit strings $x \\in \\{0,1\\}^n$, and a state is a vector $\\psi : \\{0,1\\}^n \\rightarrow \\mathbb{C}$; $\\ket{x}$ is the basis vector at $x$. For bit strings $x, y$ let $x \\cdot y$ be the number of positions in which both are $1$. The \\emph{Hadamard transform} $H^{\\otimes n}$ is the matrix with entries $(-1)^{x \\cdot y}/\\sqrt{2}^{\\,n}$, and the \\emph{phase oracle} of a Boolean function $f$ is the diagonal matrix $O_f$ with entries $(-1)^{f(x)}$.\n\\end{definition}\n\n\\begin{theorem}[Bernstein and Vazirani \\cite{bernstein1997}]\nLet $s \\in \\{0,1\\}^n$ and let $f_s(x) = (s \\cdot x) \\bmod 2$. Then $H^{\\otimes n} O_{f_s} H^{\\otimes n} \\ket{0\\cdots0} = \\ket{s}$.\n\\end{theorem}\n\nThe Bernstein--Vazirani circuit is one of the benchmark programs of the QED-C application-oriented benchmarks \\cite{lubinski2021}, which run it on quantum hardware; here its correctness is to be proved for every $n$.\n\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n\\begin{thebibliography}{9}\n\\bibitem{bernstein1997} Ethan Bernstein and Umesh Vazirani. \\emph{Quantum complexity theory}. SIAM Journal on Computing \\textbf{26}(5), 1411--1473. (1997). \\texttt{doi:10.1137/S0097539796300921}.\n\\bibitem{lubinski2021} Thomas Lubinski et al. \\emph{Application-Oriented Performance Benchmarks for Quantum Computing}. Preprint, \\texttt{arXiv:2110.03137}. (2021). Benchmark programs of the Quantum Economic Development Consortium (QED-C), \\texttt{github.com/SRI-International/QC-App-Oriented-Benchmarks}.\n\\end{thebibliography}"
+  ],
+  "informal_statement_summary": "Bernstein–Vazirani algorithm (1997), as in the QED-C application-oriented benchmarks. With the Hadamard transform H^n and phase oracles as in P001: for a hidden bit string s, the circuit H^n O_f H^n applied to |0…0>, with f(x) = s·x mod 2, gives exactly the basis state |s>, so a single query reveals s.",
+  "formal_statement": [
+   "theorem P002 {n : ℕ} (s : BitString n) : (hadamard n * phaseOracle (fun x => decide (dot s x % 2 = 1)) * hadamard n).mulVec (ket (zeros n)) = ket s"
+  ]
+ },
+ {
+  "id": "003",
+  "name": "A [[5,1,3]] Stabilizer Code Exists",
+  "difficulty": "Calibration (medium)",
+  "msc": "81P73 Computational stability and error-correcting codes for quantum computation and communication processing",
+  "informal_statement": [
+   "\\section*{Challenge 3: The Five-Qubit Code}\n\\refstepcounter{section}\n\n\\begin{definition}[Stabilizer codes]\nA Pauli operator on $n$ qubits, up to phase, is a pair $(x \\mid z)$ of vectors in $\\mathbb{F}_2^n$; it acts as $X^{x_i}Z^{z_i}$ on qubit $i$. Two Pauli operators commute if and only if the symplectic form $\\langle (x\\mid z), (x'\\mid z')\\rangle = \\sum_i (x_i z'_i + z_i x'_i)$ vanishes, and the \\emph{weight} of $(x\\mid z)$ is the number of qubits $i$ with $(x_i, z_i) \\neq (0,0)$. An $[[n,k,d]]$ \\emph{stabilizer code} is given by an isotropic subspace $S \\subseteq \\mathbb{F}_2^{2n}$ of dimension $n-k$ (the stabilizer group up to phases) such that every Pauli operator that commutes with all of $S$ but does not lie in $S$, a nontrivial logical operator, has weight at least $d$.\n\\end{definition}\n\n\\begin{theorem}[Laflamme, Miquel, Paz and Zurek \\cite{laflamme1996}; Bennett, DiVincenzo, Smolin and Wootters \\cite{bennett1996}]\nThere is a $[[5,1,3]]$ stabilizer code.\n\\end{theorem}\n\nThe code is generated by the four cyclic shifts of $XZZXI$ \\cite{gottesman1997}; it is the five-qubit perfect code of the Error Correction Zoo \\cite{eczoo}.\n\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n\\begin{thebibliography}{9}\n\\bibitem{laflamme1996} Raymond Laflamme, Cesar Miquel, Juan Pablo Paz and Wojciech H. Zurek. \\emph{Perfect quantum error correcting code}. Physical Review Letters \\textbf{77}, 198. (1996). \\texttt{doi:10.1103/PhysRevLett.77.198}.\n\\bibitem{bennett1996} Charles H. Bennett, David P. DiVincenzo, John A. Smolin and William K. Wootters. \\emph{Mixed-state entanglement and quantum error correction}. Physical Review A \\textbf{54}, 3824. (1996). \\texttt{doi:10.1103/PhysRevA.54.3824}.\n\\bibitem{gottesman1997} Daniel Gottesman. \\emph{Stabilizer Codes and Quantum Error Correction}. PhD thesis, California Institute of Technology. (1997). \\texttt{arXiv:quant-ph/9705052}.\n\\bibitem{eczoo} Victor V. Albert and Philippe Faist (eds.). \\emph{The Error Correction Zoo}. \\texttt{errorcorrectionzoo.org}, accessed 24 November 2026.\n\\end{thebibliography}"
+  ],
+  "informal_statement_summary": "A Pauli operator on n qubits, up to phase, is a pair (x|z) of vectors over F_2; two commute iff the symplectic form sum_i (x_i z'_i + z_i x'_i) vanishes, and its weight is the number of qubits on which it acts nontrivially. An [[n,k,d]] stabilizer code is an isotropic subspace S of F_2^(2n) of dimension n-k such that every Pauli operator commuting with all of S but not in S has weight at least d. The statement: a [[5,1,3]] stabilizer code exists (the five-qubit perfect code of Laflamme, Miquel, Paz and Zurek and of Bennett, DiVincenzo, Smolin and Wootters, 1996).",
+  "formal_statement": [
+   "theorem P003 : ∃ S : Submodule (ZMod 2) (PauliVec 5), IsStabilizerCode 5 1 3 S"
+  ]
+ },
+ {
+  "id": "004",
+  "name": "The Quantum Singleton Bound for Stabilizer Codes",
+  "difficulty": "Research",
+  "msc": "81P73 Computational stability and error-correcting codes for quantum computation and communication processing; 94B65 Bounds on codes",
+  "informal_statement": [
+   "\\section*{Challenge 4: The Quantum Singleton Bound for Stabilizer Codes}\n\\refstepcounter{section}\n\n\\begin{definition}[Stabilizer codes]\nA Pauli operator on $n$ qubits, up to phase, is a pair $(x \\mid z)$ of vectors in $\\mathbb{F}_2^n$; it acts as $X^{x_i}Z^{z_i}$ on qubit $i$. Two Pauli operators commute if and only if the symplectic form $\\langle (x\\mid z), (x'\\mid z')\\rangle = \\sum_i (x_i z'_i + z_i x'_i)$ vanishes, and the \\emph{weight} of $(x\\mid z)$ is the number of qubits $i$ with $(x_i, z_i) \\neq (0,0)$. An $[[n,k,d]]$ \\emph{stabilizer code} is given by an isotropic subspace $S \\subseteq \\mathbb{F}_2^{2n}$ of dimension $n-k$ (the stabilizer group up to phases) such that every Pauli operator that commutes with all of $S$ but does not lie in $S$, a nontrivial logical operator, has weight at least $d$.\n\\end{definition}\n\n\\begin{theorem}[Quantum Singleton bound; Knill and Laflamme \\cite{knill1997}]\nEvery $[[n,k,d]]$ stabilizer code with $k \\geq 1$ satisfies $n - k \\geq 2(d-1)$.\n\\end{theorem}\n\nThe bound holds for all quantum codes, degenerate ones included \\cite{eczoo}; it is stated here for stabilizer codes. The hypothesis $k \\geq 1$ is needed: for $k = 0$ there is no nontrivial logical operator and every $d$ satisfies the definition.\n\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n\\begin{thebibliography}{9}\n\\bibitem{knill1997} Emanuel Knill and Raymond Laflamme. \\emph{Theory of quantum error-correcting codes}. Physical Review A \\textbf{55}, 900. (1997). \\texttt{doi:10.1103/PhysRevA.55.900}.\n\\bibitem{eczoo} Victor V. Albert and Philippe Faist (eds.). \\emph{The Error Correction Zoo}. \\texttt{errorcorrectionzoo.org}, accessed 24 November 2026.\n\\end{thebibliography}"
+  ],
+  "informal_statement_summary": "With stabilizer codes as in P003: every [[n,k,d]] stabilizer code that encodes k >= 1 logical qubits satisfies n - k >= 2(d - 1), the quantum Singleton bound of Knill and Laflamme (1997). The hypothesis k >= 1 is needed, since for k = 0 there is no nontrivial logical operator.",
+  "formal_statement": [
+   "theorem P004 {n k d : ℕ} (hk : 1 ≤ k) (S : Submodule (ZMod 2) (PauliVec n)) (hS : IsStabilizerCode n k d S) : 2 * (d - 1) ≤ n - k"
+  ]
+ },
+ {
+  "id": "005",
+  "name": "Is There a [[14,3,5]] Stabilizer Code?",
+  "difficulty": "Open",
+  "msc": "81P73 Computational stability and error-correcting codes for quantum computation and communication processing; 94B65 Bounds on codes",
+  "informal_statement": [
+   "\\section*{Challenge 5: Is There a $[[14,3,5]]$ Stabilizer Code?}\n\\refstepcounter{section}\n\n\\begin{definition}[Stabilizer codes]\nA Pauli operator on $n$ qubits, up to phase, is a pair $(x \\mid z)$ of vectors in $\\mathbb{F}_2^n$; it acts as $X^{x_i}Z^{z_i}$ on qubit $i$. Two Pauli operators commute if and only if the symplectic form $\\langle (x\\mid z), (x'\\mid z')\\rangle = \\sum_i (x_i z'_i + z_i x'_i)$ vanishes, and the \\emph{weight} of $(x\\mid z)$ is the number of qubits $i$ with $(x_i, z_i) \\neq (0,0)$. An $[[n,k,d]]$ \\emph{stabilizer code} is given by an isotropic subspace $S \\subseteq \\mathbb{F}_2^{2n}$ of dimension $n-k$ (the stabilizer group up to phases) such that every Pauli operator that commutes with all of $S$ but does not lie in $S$, a nontrivial logical operator, has weight at least $d$.\n\\end{definition}\n\n\\begin{conjecture}[Open; Grassl's tables \\cite{grassl}]\nDecide whether there is a $[[14,3,5]]$ stabilizer code.\n\\end{conjecture}\n\nIn Grassl's tables of quantum codes \\cite{grassl} the best known qubit stabilizer code with $n = 14$ and $k = 3$ has distance $4$, while the best known upper bound on the distance is $5$; it is the smallest open entry with $k \\leq 6$. The challenge asks for a proof of existence or of non-existence.\n\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n\\begin{thebibliography}{9}\n\\bibitem{grassl} Markus Grassl. \\emph{Bounds on the minimum distance of linear codes and quantum codes}. \\texttt{codetables.de}, accessed 24 November 2026.\n\\bibitem{eczoo} Victor V. Albert and Philippe Faist (eds.). \\emph{The Error Correction Zoo}. \\texttt{errorcorrectionzoo.org}, accessed 24 November 2026.\n\\end{thebibliography}"
+  ],
+  "informal_statement_summary": "With stabilizer codes as in P003: is there a [[14,3,5]] qubit stabilizer code? In Grassl's tables (codetables.de, as of 24 November 2026) the best known code with 14 physical and 3 logical qubits has distance 4 and the best known upper bound is 5; it is the smallest open entry with k <= 6. Prove existence or non-existence.",
+  "formal_statement": [
+   "theorem P005 : ∃ S : Submodule (ZMod 2) (PauliVec 14), IsStabilizerCode 14 3 5 S"
+  ]
+ }
+]

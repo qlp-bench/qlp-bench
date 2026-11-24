@@ -10,9 +10,30 @@ in Lean 4 with Mathlib, planned around quantum error correction. Each problem is
 a single theorem whose proof is `sorry`; a solution replaces it with a proof
 that Lean accepts.
 
-**The benchmark currently contains no problems.** This repository holds the
-structure, toolchain and conventions of LP-Bench, so that problems can be added
-one at a time and evaluated with the same harness.
+The repository follows the structure, toolchain and conventions of LP-Bench,
+so that problems can be added one at a time and evaluated with the same harness.
+
+## Problems
+
+| Problem | Statement | Category | Source |
+|---|---|---|---|
+| P001 | correctness of the Deutsch–Jozsa algorithm, for every number of qubits | calibration | QED-C application-oriented benchmarks; Deutsch and Jozsa (1992) |
+| P002 | correctness of the Bernstein–Vazirani algorithm, for every number of qubits | calibration | QED-C application-oriented benchmarks; Bernstein and Vazirani (1997) |
+| P003 | there is a [[5,1,3]] stabilizer code | calibration | Error Correction Zoo; Laflamme, Miquel, Paz and Zurek (1996) |
+| P004 | the quantum Singleton bound for stabilizer codes | literature | Knill and Laflamme (1997) |
+| P005 | is there a [[14,3,5]] stabilizer code? | open | Grassl's tables of quantum codes, codetables.de |
+
+P005 is the smallest open entry of Grassl's tables for qubit stabilizer codes
+with at most six logical qubits: the best known code with 14 physical and 3
+logical qubits has distance 4, the best known upper bound is 5. Proving either
+`P005` or `P005_disprove` solves it.
+
+The definitions live in the statement library: `Quantum/Hadamard.lean` (bit
+strings, the Hadamard transform, phase oracles) and `Quantum/Stabilizer.lean`
+(Pauli operators in symplectic form, weight, stabilizer codes). A stabilizer
+code is an isotropic subspace of 𝔽₂²ⁿ of dimension n − k whose nontrivial
+logical operators all have weight at least d; under this definition the
+constructions in Grassl's tables have exactly their tabulated parameters.
 
 ## Getting started
 
@@ -22,7 +43,7 @@ You need Lean 4 through [elan](https://lean-lang.org/install/). Then:
 git clone https://github.com/lp-bench/qlp-bench
 cd qlp-bench
 lake exe cache get    # download compiled Mathlib (a few minutes)
-lake build            # builds the (still empty) library
+lake build ProofBench.PROBLEMS.P005.P005    # check that a problem file builds
 ```
 
 Versions: Lean 4.34.1 and Mathlib v4.34.1, as in LP-Bench. The project also
@@ -39,7 +60,7 @@ ProofBench/PROBLEMS/Pxxx/Pxxx.lean            the problem: one theorem, proof re
 ProofBench/PROBLEMS/Pxxx/Pxxx_DISPROVE.lean   its negation (open problems only)
 ProofBench/Mathlib_Problems/                  definitions needed to state the problems
                                               but missing from Mathlib
-ProofBench/DATABASE/Database.json             one entry per problem (empty for now)
+ProofBench/DATABASE/Database.json             one entry per problem
 ```
 
 ## Adding a problem
