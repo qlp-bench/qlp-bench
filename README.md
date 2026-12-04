@@ -22,6 +22,7 @@ so that problems can be added one at a time and evaluated with the same harness.
 | P003 | there is a [[5,1,3]] stabilizer code | calibration | Error Correction Zoo; Laflamme, Miquel, Paz and Zurek (1996) |
 | P004 | the quantum Singleton bound for stabilizer codes | literature | Knill and Laflamme (1997) |
 | P005 | is there a [[14,3,5]] stabilizer code? | open | Grassl's tables of quantum codes, codetables.de |
+| P006 | the quantum error-correction conditions: a recovery operation exists if and only if P E_a† E_b P = c_ab P | literature | Knill and Laflamme (1997); Bennett, DiVincenzo, Smolin and Wootters (1996) |
 
 P005 is the smallest open entry of Grassl's tables for qubit stabilizer codes
 with at most six logical qubits: the best known code with 14 physical and 3
@@ -29,11 +30,17 @@ logical qubits has distance 4, the best known upper bound is 5. Proving either
 `P005` or `P005_disprove` solves it.
 
 The definitions live in the statement library: `Quantum/Hadamard.lean` (bit
-strings, the Hadamard transform, phase oracles) and `Quantum/Stabilizer.lean`
-(Pauli operators in symplectic form, weight, stabilizer codes). A stabilizer
+strings, the Hadamard transform, phase oracles), `Quantum/Stabilizer.lean`
+(Pauli operators in symplectic form, weight, stabilizer codes) and
+`Quantum/ErrorCorrection.lean` (the projection onto a code, recovery
+operations, correction of a family of errors). A stabilizer
 code is an isotropic subspace of 𝔽₂²ⁿ of dimension n − k whose nontrivial
 logical operators all have weight at least d; under this definition the
 constructions in Grassl's tables have exactly their tabulated parameters.
+In P006 a code is an arbitrary subspace of ℂᴺ, given by its orthogonal
+projection P, and a recovery operation (operators R_r with Σ R_r† R_r = 1)
+corrects a family of errors E_a if it maps every damaged code state
+E_a|ψ⟩⟨ψ|E_a† to a multiple of |ψ⟩⟨ψ|.
 
 ## Getting started
 
