@@ -2,7 +2,7 @@
 
 [LP-Bench](https://lp-bench.github.io) ·
 **QLP-Bench** (this repository) ·
-[Evaluation harness](https://github.com/lp-bench/QEDRank)
+[Evaluation harness](https://github.com/qlp-bench/harness)
 
 QLP-Bench is the quantum counterpart of
 [LP-Bench](https://github.com/lp-bench/lp-bench): a benchmark of problems stated
@@ -60,7 +60,7 @@ fidelity ⟨φ|ρ|φ⟩. The problem asks to prove that the infidelity after noi
 You need Lean 4 through [elan](https://lean-lang.org/install/). Then:
 
 ```bash
-git clone https://github.com/lp-bench/qlp-bench
+git clone https://github.com/qlp-bench/qlp-bench
 cd qlp-bench
 lake exe cache get    # download compiled Mathlib (a few minutes)
 lake build ProofBench.PROBLEMS.P005.P005    # check that a problem file builds
@@ -122,5 +122,5 @@ the public files.
 - The proof passes [Comparator](https://github.com/leanprover/comparator), the
   Lean FRO's adversarial proof checker.
 
-The [evaluation harness](https://github.com/lp-bench/QEDRank) implements
+The [evaluation harness](https://github.com/qlp-bench/harness) implements
 exactly these checks.
