@@ -71,6 +71,13 @@ requires Peter Nelson's [Matroid](https://github.com/apnelson1/Matroid) library,
 so that the evaluation harness can build one image for both benchmarks; drop it
 from `lakefile.toml` if it is not wanted.
 
+QLP-Bench also requires [Physlib](https://github.com/leanprover-community/physlib)
+(Apache 2.0), the Lean library for physics. Its QuantumInfo part covers quantum
+states, channels and entropies. It is pinned to its last commit on Lean 4.34.1,
+which uses the same Mathlib commit. It has no download cache:
+`lake build +QuantumInfo` compiles that part from source (about 9 minutes).
+No problem imports it yet.
+
 ## Layout
 
 The layout is that of LP-Bench, which the evaluation harness expects:
@@ -86,8 +93,8 @@ ProofBench/DATABASE/Database.json             one entry per problem
 ## Adding a problem
 
 1. Create `ProofBench/PROBLEMS/Pxxx/Pxxx.lean` with one theorem named `Pxxx`
-   whose proof is `sorry`. It may import only Mathlib and
-   `ProofBench.Mathlib_Problems.*`.
+   whose proof is `sorry`. It may import only Mathlib, Physlib (including
+   QuantumInfo) and `ProofBench.Mathlib_Problems.*`.
 2. For an open problem, add `Pxxx_DISPROVE.lean` with the negation as the
    theorem `Pxxx_disprove`; proving either of the two solves the problem.
 3. Put definitions that Mathlib lacks into `ProofBench/Mathlib_Problems/`,

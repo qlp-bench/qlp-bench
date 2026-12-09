@@ -8,7 +8,8 @@ library `ProofBench/Mathlib_Problems`, and per problem `Pxxx.lean` and (for open
 problems) `Pxxx_DISPROVE.lean`.  Bounds, solutions, the proctor library
 `ProofBench/Mathlib`, source papers and the full database stay behind.
 
-A copied file may import only Mathlib, Matroid, `Archive.Sensitivity`, copied
+A copied file may import only Mathlib, Matroid, Physlib (with QuantumInfo),
+`Archive.Sensitivity`, copied
 `ProofBench.Mathlib_Problems.*` modules and other statement files.  A library
 file that imports anything else is skipped and reported; a statement file that
 does is an error.  `ProofBench/DATABASE/Database.json` keeps statement fields
@@ -31,7 +32,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 PROJECT_FILES = ["lean-toolchain", "lakefile.toml", "lake-manifest.json", "ProofBench.lean"]
 STATEMENT_FILE = re.compile(r"ProofBench/PROBLEMS/(P\d{3})/\1(_DISPROVE)?\.lean$")
-EXTERNAL = re.compile(r"(Mathlib|Matroid)(\..+)?$|Archive\.Sensitivity$")
+EXTERNAL = re.compile(r"(Mathlib|Matroid|Physlib|QuantumInfo)(\..+)?$|Archive\.Sensitivity$")
 IMPORT = re.compile(r"^(?:public\s+)?import\s+(\S+)", re.M)
 DB_FIELDS = ["id", "name", "difficulty", "msc", "informal_statement",
              "informal_statement_summary", "formal_statement"]
