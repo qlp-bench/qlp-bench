@@ -10,8 +10,8 @@ in Lean 4 with Mathlib, planned around quantum error correction. Each problem is
 a single theorem whose proof is `sorry`; a solution replaces it with a proof
 that Lean accepts.
 
-The repository follows the structure, toolchain and conventions of LP-Bench,
-so that problems can be added one at a time and evaluated with the same harness.
+The repository follows the structure and conventions of LP-Bench, so that
+problems can be added one at a time and evaluated with a copy of its harness.
 
 ## Problems
 
@@ -66,16 +66,13 @@ lake exe cache get    # download compiled Mathlib (a few minutes)
 lake build ProofBench.PROBLEMS.P005.P005    # check that a problem file builds
 ```
 
-Versions: Lean 4.34.1 and Mathlib v4.34.1, as in LP-Bench. The project also
-requires Peter Nelson's [Matroid](https://github.com/apnelson1/Matroid) library,
-so that the evaluation harness can build one image for both benchmarks; drop it
-from `lakefile.toml` if it is not wanted.
+Versions: Lean 4.36.0 and Mathlib v4.36.0.
 
 QLP-Bench also requires [Physlib](https://github.com/leanprover-community/physlib)
 (Apache 2.0), the Lean library for physics. Its QuantumInfo part covers quantum
-states, channels and entropies. It is pinned to its last commit on Lean 4.34.1,
-which uses the same Mathlib commit. It has no download cache:
-`lake build +QuantumInfo` compiles that part from source (about 9 minutes).
+states, channels and entropies. It is pinned to its release tag v4.36.0, which
+uses the same Mathlib version. It has no download cache:
+`lake build +QuantumInfo` compiles that part from source (about 6 minutes).
 No problem imports it yet.
 
 ## Layout

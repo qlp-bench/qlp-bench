@@ -11,21 +11,16 @@ weak.linter.style.header = false # statement files carry no module docstring, by
 maxSynthPendingDepth = 3
 
 [[require]]
-name = "Matroid"
-git = "https://github.com/utkuokur/Matroid.git"
-rev = "e878b313584d9bd907010e6d183f6922795e3a41"
-
-[[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.34.1"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "ProofBench"
 
 # Physlib (Apache 2.0): physics and quantum information (QuantumInfo) in Lean 4. Pinned to its
-# last commit on Lean v4.34.1, which uses exactly the Mathlib commit above.
+# release tag v4.36.0 (commit 7d98388), which uses exactly the Mathlib commit of tag v4.36.0.
 [[require]]
 name = "Physlib"
 git = "https://github.com/leanprover-community/physlib.git"
-rev = "ef4d2abbf9e353bb72d6f7eb40ff848dcd331a72"
+rev = "7d983883c51c3b2519026b9fff4a1d9d6bc44ad2"
