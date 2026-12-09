@@ -23,6 +23,8 @@ so that problems can be added one at a time and evaluated with the same harness.
 | P004 | the quantum Singleton bound for stabilizer codes | literature | Knill and Laflamme (1997) |
 | P005 | is there a [[14,3,5]] stabilizer code? | open | Grassl's tables of quantum codes, codetables.de |
 | P006 | the quantum error-correction conditions: a recovery operation exists if and only if P E_a† E_b P = c_ab P | literature | Knill and Laflamme (1997); Bennett, DiVincenzo, Smolin and Wootters (1996) |
+| P007 | majority voting versus first-bit decoding: exact error rates under independent bit-flip noise | calibration | three-bit repetition code; Nielsen and Chuang (2000) |
+| P008 | the three-qubit bit-flip code with syndrome decoding: logical infidelity at most 3p² − 2p³ under independent bit-flip noise | calibration | Nielsen and Chuang (2000), Section 10.1.1 |
 
 P005 is the smallest open entry of Grassl's tables for qubit stabilizer codes
 with at most six logical qubits: the best known code with 14 physical and 3
@@ -41,6 +43,17 @@ In P006 a code is an arbitrary subspace of ℂᴺ, given by its orthogonal
 projection P, and a recovery operation (operators R_r with Σ R_r† R_r = 1)
 corrects a family of errors E_a if it maps every damaged code state
 E_a|ψ⟩⟨ψ|E_a† to a multiple of |ψ⟩⟨ψ|.
+
+P007 is a finite probabilistic calibration problem. `Quantum/DecoderComparison.lean` defines the eight
+error patterns, independent bit-flip probabilities, majority-vote and first-bit decoders, and their
+logical failure probabilities. The problem asks to prove that majority voting has the lower failure
+probability for 0 < p < 1/2.
+
+P008 is its quantum counterpart. `Quantum/BitFlipCode.lean` defines the three-qubit basis, the
+Pauli operators X^e, independent bit-flip noise as a quantum channel, syndrome measurement followed
+by correction as a recovery in Kraus form, the encoding a|0⟩ + b|1⟩ ↦ a|000⟩ + b|111⟩ and the
+fidelity ⟨φ|ρ|φ⟩. The problem asks to prove that the infidelity after noise and recovery is at most
+3p² − 2p³ for every logical state.
 
 ## Getting started
 
