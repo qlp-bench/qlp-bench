@@ -55,10 +55,7 @@ def encode (ψ : Fin 2 → ℂ) : Basis → ℂ := fun x =>
 
 /-- The fidelity `⟨φ|ρ|φ⟩` of the state `ρ` with the pure state `φ`.
 
-It is irreducible so that Lean does not try to evaluate it: since Mathlib v4.36 the definitions
-of `<`, `+` and `*` on `ℝ` are visible in files outside the module system, and elaborating a
-strict inequality such as `1 - fidelity φ ρ < p` would otherwise run out of heartbeats.
-Unfold it with `rw [fidelity]`, `simp [fidelity]` or `unfold fidelity`. -/
+It is irreducible so that Lean does not try to evaluate it. -/
 @[irreducible] def fidelity (φ : Basis → ℂ) (ρ : Matrix Basis Basis ℂ) : ℝ :=
   (star φ ⬝ᵥ ρ.mulVec φ).re
 
