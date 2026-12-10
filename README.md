@@ -75,6 +75,15 @@ uses the same Mathlib version. It has no download cache:
 `lake build +QuantumInfo` compiles that part from source (about 6 minutes).
 No problem imports it yet.
 
+It also requires Google DeepMind's
+[formal-quantum-computation](https://github.com/google-deepmind/formal-quantum-computation)
+(Apache 2.0, [arXiv:2611.09822](https://arxiv.org/abs/2611.09822)): quantum programs, quantum
+Hoare logic, verified Grover search and quantum Fourier transform, and resource counting.
+Upstream is on Lean v4.35.0, so QLP-Bench pins our port to v4.36.0 in the fork
+[utkuokur/formal-quantum-computation](https://github.com/utkuokur/formal-quantum-computation),
+which shares the Mathlib and Physlib copies above. `lake build QuantumComputation` compiles it
+(well under a minute once Mathlib and Physlib are built). No problem imports it yet.
+
 ## Layout
 
 The layout is that of LP-Bench, which the evaluation harness expects:

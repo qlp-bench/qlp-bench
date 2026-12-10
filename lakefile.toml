@@ -24,3 +24,12 @@ name = "ProofBench"
 name = "Physlib"
 git = "https://github.com/leanprover-community/physlib.git"
 rev = "7d983883c51c3b2519026b9fff4a1d9d6bc44ad2"
+
+# Google DeepMind's formal-quantum-computation (Apache 2.0, arXiv 2611.09822): quantum programs,
+# quantum Hoare logic, verified Grover and QFT, and resource counting (cost layer for time
+# problems). Upstream is on Lean v4.35.0; this is our port to Lean, Mathlib and Physlib v4.36.0
+# (fork of upstream commit 489edc7), sharing the Mathlib and Physlib copies above.
+[[require]]
+name = "formal-quantum-computation"
+git = "https://github.com/utkuokur/formal-quantum-computation.git"
+rev = "68bde56bcc619bcc8bdc0688ef0e5a104d9743a8"
